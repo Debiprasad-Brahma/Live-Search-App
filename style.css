@@ -1,0 +1,113 @@
+/* Modern Dark Theme Design Tokens */
+:root {
+    --bg-page: #000000;            /* True black background */
+    --bg-surface: #111111;         /* Slightly lighter surface for cards/containers */
+    --bg-input: #161616;           /* Distinct dark background for inputs */
+    --text-primary: #ffffff;       /* Pure white for headers and primary text */
+    --text-secondary: #a3a3a3;     /* Muted gray for subtitles and placeholder text */
+    --accent-blue: #3b82f6;        /* Modern electric blue for focus states */
+    --accent-glow: rgba(59, 130, 246, 0.15);
+    --border-subtle: #262626;      /* Subtle dark border line */
+    --border-hover: #404040;        /* Clear highlight border on hover */
+    --radius-md: 10px;
+    --radius-lg: 14px;
+    --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Base Reset & Optimization */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    min-height: 100vh;
+    padding: 60px 20px;
+    line-height: 1.6;
+}
+
+/* Layout Container */
+.container {
+    max-width: 700px;
+    margin: auto;
+    width: 100%;
+}
+
+/* Premium Typography Header */
+h1 {
+    text-align: center;
+    font-size: 2.25rem;
+    font-weight: 800;
+    margin-bottom: 30px;
+    letter-spacing: -0.025em;
+    /* Elegant modern gradient title */
+    background: linear-gradient(180deg, #ffffff 0%, #a3a3a3 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Enhanced Minimalist Search Input */
+#searchInput {
+    width: 100%;
+    padding: 16px 20px;
+    font-size: 16px;
+    color: var(--text-primary);
+    background-color: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    outline: none;
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+/* Modern Input Placeholders */
+#searchInput::placeholder {
+    color: #525252;
+}
+
+/* Focus Interaction States */
+#searchInput:focus {
+    border-color: var(--accent-blue);
+    background-color: #1c1c1e;
+    box-shadow: 0 0 0 4px var(--accent-glow), 0 4px 20px rgba(0, 0, 0, 0.8);
+}
+
+/* Informative Status Field */
+#status {
+    margin: 18px 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    min-height: 20px;
+    padding-left: 4px;
+}
+
+/* Results Stream Configuration */
+#results {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+/* Dynamic Aesthetic Styling for Expected Result Items */
+#results > * {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-md);
+    padding: 20px;
+    transition: var(--transition-smooth);
+}
+
+/* Result Interactive Hover Feedbacks */
+#results > *:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-hover);
+    box-shadow: 0 10px 25px -10px rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+}
